@@ -108,13 +108,18 @@ function makeSbStore(){
     start:function(cb,onErr){
       Object.keys(MAP).forEach(function(c){
         subs[c]=function(arr){cb(c,arr)};
-        var q=sb.from(c).select("*");
-        if(ORDER[c]) q=q.order("ts",{ascending:false}).limit(ORDER[c]);
-        q.then(function(r){
-          if(r.error){onErr(r.error,c);return}
-          r.data.forEach(function(row){cache[c][row.id]=fromRow(c,row)});
-          emit(c);
-        },function(e){onErr(e,c)});
+        function loadPage(from){
+          var q=sb.from(c).select("*");
+          if(ORDER[c]) q=q.order("ts",{ascending:false}).limit(ORDER[c]);
+          else q=q.order("id",{ascending:true}).range(from,from+999);
+          q.then(function(r){
+            if(r.error){onErr(r.error,c);return}
+            r.data.forEach(function(row){cache[c][row.id]=fromRow(c,row)});
+            if(!ORDER[c]&&r.data.length===1000){loadPage(from+1000);return}
+            emit(c);
+          },function(e){onErr(e,c)});
+        }
+        loadPage(0);
         chans.push(sb.channel("rt-"+c).on("postgres_changes",{event:"*",schema:"public",table:c},function(p){
           if(p.eventType==="DELETE"){delete cache[c][p.old.id];emit(c)} else put(c,p.new);
         }).subscribe());
