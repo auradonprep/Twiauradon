@@ -849,8 +849,8 @@ input[type=password]:focus {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  min-height: 52px;
-  padding-top: 10px;
+  min-height: 36px;
+  padding-top: 8px;
   flex-wrap: wrap;
 }
 
@@ -859,7 +859,10 @@ input[type=password]:focus {
 }
 
 .pinfo h2 {
-  font-size: 1.7rem;
+  font-family: var(--body);
+  font-weight: 900;
+  font-size: 1.65rem;
+  color: #111827;
 }
 
 .pinfo .bio {
@@ -882,7 +885,7 @@ input[type=password]:focus {
 }
 
 .phead + .pbar + .pinfo {
-  padding-top: 18px;
+  padding-top: 0;
 }
 
 .person {
