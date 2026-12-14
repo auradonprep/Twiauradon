@@ -1484,10 +1484,11 @@ input[type=file].sr {
     border-width: 3px;
   }
   .pcard .pbar {
-    min-height: 44px;
+    min-height: 24px;
+    padding-top: 6px;
   }
   .phead + .pbar + .pinfo {
-    padding-top: 4px;
+    padding-top: 0;
   }
   .pinfo h2 {
     font-size: 1.45rem;
