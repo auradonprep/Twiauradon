@@ -1436,91 +1436,97 @@ input[type=file].sr {
 /* =====================================================================
    11. RESPONSIVIDADE (CELULARES E TELAS MENORES)
    ===================================================================== */
-@media (max-width: 980px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 1040px) {
+  .shell {
+    grid-template-columns: 74px minmax(0, 1fr) 260px;
   }
-  .side {
+  .navbtn span:not(.badge) {
+    display: none;
+  }
+  .navbtn {
+    justify-content: center;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 820px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 12px 84px;
+  }
+  .side, .aside {
     display: none;
   }
   .tabbar {
+    display: grid;
+  }
+  body[data-view="trends"] .aside {
     display: flex;
   }
-  .app {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-  }
-  .trends {
-    display: none;
-    position: static;
-  }
-  body[data-view="trends"] .trends {
-    display: block;
-  }
-  body[data-view="trends"] main {
+  body[data-view="trends"] .main {
     display: none;
   }
-  .toast {
-    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  .top-in {
+    padding: 8px 12px;
+  }
+  .brand {
+    font-size: 1.5rem;
+  }
+  .who .meta {
+    display: none;
   }
 }
 
 @media (max-width: 520px) {
-  .acct .who .meta {
-    display: none;
-  }
-  .acct .who {
-    padding-right: 3px;
-  }
   .card {
-    padding: 14px;
+    padding: 13px;
+    border-radius: 22px;
   }
-  .rcard {
-    padding: 4px 14px;
+  .post {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 10px;
   }
-  .pcard .phead .avatar {
-    --s: 46px !important;
-    left: 10px;
-    bottom: -16px;
-    border-width: 3px;
+  .post > .avbtn .avatar,
+  .post > .avatar {
+    --s: 40px;
+    width: 40px;
+    height: 40px;
+  }
+  .phead .cover {
+    height: 124px;
+  }
+  .phead .avatar {
+    --s: 64px;
+    width: 64px;
+    height: 64px;
+    left: 14px;
+    bottom: -24px;
   }
   .pcard .pbar {
-    min-height: 24px;
-    padding-top: 6px;
+    min-height: 32px;
+    padding-top: 8px;
   }
-  .phead + .pbar + .pinfo {
-    padding-top: 0;
+  .pinfo {
+    padding: 0 4px;
   }
   .pinfo h2 {
     font-size: 1.45rem;
   }
-  .tabbar {
-    gap: 4px;
+  .phead + .pbar + .pinfo {
+    padding-top: 0;
   }
-  .tabbar .navbtn {
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
-    padding: 6px 3px;
-    border-width: 2px;
-    font-size: .66rem;
-    white-space: nowrap;
+  .composer {
+    grid-template-columns: 40px minmax(0, 1fr);
   }
-}
-
-@media (max-width: 340px) {
-  .tabbar {
-    gap: 2px;
-    padding-left: max(8px, env(safe-area-inset-left, 0px));
-    padding-right: max(8px, env(safe-area-inset-right, 0px));
-  }
-  .tabbar .navbtn {
-    padding: 6px 1px;
-    font-size: .6rem;
+  .composer > .avatar {
+    --s: 40px;
+    width: 40px;
+    height: 40px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn {
+  .btn, .navbtn, .act {
     transition: none;
   }
 }
