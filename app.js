@@ -76,7 +76,7 @@ var MAP={
   notifs:{to:"to_handle",from:"from_handle",type:"type",postId:"post_id",replyId:"reply_id",text:"text",ts:"ts"},
   trends:{tag:"tag",note:"note",ts:"ts"}
 };
-var ORDER={posts:200,replies:400,notifs:300};
+var ORDER={notifs:300};
 var IMGF=["avatar","cover","image"];
 function toRow(c,obj){var r={},m=MAP[c];for(var k in obj){if(m[k]!==undefined) r[m[k]]=obj[k]}return r}
 function fromRow(c,row){var o={id:row.id},m=MAP[c];for(var k in m){var v=row[m[k]];if(v!==null&&v!==undefined) o[k]=v}return o}
