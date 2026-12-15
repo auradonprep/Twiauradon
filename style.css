@@ -1524,3 +1524,66 @@ input[type=file].sr {
     transition: none;
   }
 }
+
+/* =====================================================================
+   12. SUGESTÃO DE @USUÁRIO E ABAS DO PERFIL
+   ===================================================================== */
+.mwrap {
+  position: relative;
+  width: 100%;
+}
+
+.mention-box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 25;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #fff;
+  border: 2px solid var(--royal);
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(4, 12, 80, .28);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mention-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  padding: 6px 10px;
+}
+
+.mention-item:hover,
+.mention-item.on {
+  background: var(--ice);
+}
+
+.mention-item .minfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.mention-item b {
+  display: block;
+  font-size: .92rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mention-item span {
+  display: block;
+  font-size: .8rem;
+  color: var(--muted);
+}
