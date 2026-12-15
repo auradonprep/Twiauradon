@@ -1014,6 +1014,7 @@ function replyEl(r){
       r.toHandle?h("div",{class:"to"},"Respondendo a @"+r.toHandle):null,
       h("p",{class:"text"},rich(r.text||"")),
       validImg(r.image)?h("img",{class:"pimg",src:r.image,alt:"Foto publicada por "+a.name,on:{click:function(){openLightbox([r.image],0)}}}):null,
+      h("div",{class:"actions"},
         me()?h("button",{class:"act",type:"button",on:{click:function(){startReply(r.handle)}}},ico("reply",18),"Responder"):null,
         mine?delBtn(function(){store.del("replies",r.id).catch(writeError)}):null)
     )
