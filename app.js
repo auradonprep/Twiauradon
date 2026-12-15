@@ -844,19 +844,52 @@ function authorOf(hd){return S.profiles[hd]||{id:hd,name:hd,handle:hd}}
 function avBtn(a,size){
   return h("button",{class:"avbtn",type:"button","aria-label":"Ver perfil de "+a.name,on:{click:function(){setView("profile",a.id||a.handle)}}},avatarEl(a,size));
 }
+var lbEl=null,lbImgs=[],lbIdx=0;
+function openLightbox(list,idx){
+  if(!list||!list.length) return;
+  lbImgs=list;lbIdx=idx||0;
+  if(!lbEl){
+    var img=h("img",{alt:"Imagem ampliada"});
+    var cnt=h("span",{class:"lb-cnt"});
+    var prev=h("button",{class:"lb-nav lb-prev",type:"button","aria-label":"Foto anterior",on:{click:function(e){e.stopPropagation();step(-1)}}},"‹");
+    var next=h("button",{class:"lb-nav lb-next",type:"button","aria-label":"Próxima foto",on:{click:function(e){e.stopPropagation();step(1)}}},"›");
+    var close=h("button",{class:"lb-x",type:"button","aria-label":"Fechar imagem",on:{click:closeLb}},"×");
+    lbEl=h("div",{class:"lb",role:"dialog","aria-modal":"true","aria-label":"Visualizar imagem",on:{click:function(e){if(e.target===lbEl)closeLb()}}},img,prev,next,cnt,close);
+    lbEl._sync=function(){
+      img.src=lbImgs[lbIdx];
+      var multi=lbImgs.length>1;
+      prev.hidden=!multi;next.hidden=!multi;cnt.hidden=!multi;
+      if(multi) cnt.textContent=(lbIdx+1)+" / "+lbImgs.length;
+    };
+    document.body.append(lbEl);
+    document.addEventListener("keydown",function(e){
+      if(!lbEl||lbEl.hidden) return;
+      if(e.key==="Escape"){e.stopImmediatePropagation();closeLb()}
+      else if(e.key==="ArrowLeft"&&lbImgs.length>1) step(-1);
+      else if(e.key==="ArrowRight"&&lbImgs.length>1) step(1);
+    },true);
+  }
+  function step(d){lbIdx=(lbIdx+d+lbImgs.length)%lbImgs.length;lbEl._sync()}
+  function closeLb(){lbEl.hidden=true;document.body.classList.remove("noscroll")}
+  lbEl._sync();
+  lbEl.hidden=false;
+  document.body.classList.add("noscroll");
+}
 function postPhotos(o){
   if(Array.isArray(o.images)&&o.images.length) return o.images.filter(validImg);
   return validImg(o.image)?[o.image]:[];
 }
 function mediaEl(o,authorName){
   if(typeof o.video==="string"&&o.video.indexOf("https://")===0){
-    return h("video",{class:"pvid",src:o.video,controls:true,playsinline:true,preload:"metadata"});
+    return h("video",{class:"pvid",src:o.video,controls:true,playsinline:true,preload:"metadata",on:{click:function(e){e.stopPropagation()}}});
   }
   var list=postPhotos(o);
   if(!list.length) return null;
-  if(list.length===1) return h("img",{class:"pimg",src:list[0],alt:"Foto publicada por "+authorName});
+  if(list.length===1){
+    return h("img",{class:"pimg",src:list[0],alt:"Foto publicada por "+authorName,on:{click:function(e){e.stopPropagation();openLightbox(list,0)}}});
+  }
   return h("div",{class:"pimgs n"+list.length},list.map(function(src,i){
-    return h("img",{src:src,alt:"Foto "+(i+1)+" publicada por "+authorName});
+    return h("img",{src:src,alt:"Foto "+(i+1)+" publicada por "+authorName,on:{click:function(e){e.stopPropagation();openLightbox(list,i)}}});
   }));
 }
 function openEditPost(p){
@@ -980,8 +1013,7 @@ function replyEl(r){
       h("header",null,h("button",{class:"namebtn",type:"button",on:{click:function(){setView("profile",r.handle)}}},a.name,badgeIf(a,15)),h("span",{class:"handle"},"@"+r.handle),h("span",{class:"time"},"· "+ago(r.ts))),
       r.toHandle?h("div",{class:"to"},"Respondendo a @"+r.toHandle):null,
       h("p",{class:"text"},rich(r.text||"")),
-      validImg(r.image)?h("img",{class:"pimg",src:r.image,alt:"Foto publicada por "+a.name}):null,
-      h("div",{class:"actions"},
+      validImg(r.image)?h("img",{class:"pimg",src:r.image,alt:"Foto publicada por "+a.name,on:{click:function(){openLightbox([r.image],0)}}}):null,
         me()?h("button",{class:"act",type:"button",on:{click:function(){startReply(r.handle)}}},ico("reply",18),"Responder"):null,
         mine?delBtn(function(){store.del("replies",r.id).catch(writeError)}):null)
     )
