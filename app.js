@@ -371,13 +371,11 @@ function makeMultiAttach(btn,file,prev,onChange,initial){
     var files=Array.prototype.slice.call(file.files||[]);
     file.value="";
     if(!files.length) return;
-    var vid=files.filter(function(f){return f.type&&f.type.indexOf("video/")===0})[0];
+    var vid=files.filter(function(f){
+      return (f.type&&f.type.indexOf("video/")===0)||/\.(mp4|mov|webm|m4v|mkv|3gp|avi)$/i.test(f.name||"");
+    })[0];
     if(vid){
-      if(vid.size>25*1024*1024){toast("O vídeo precisa ter no máximo 25 MB.");return}
-      revoke();
-      imgs=[];vidUrl="";vidFile=vid;vidObjUrl=URL.createObjectURL(vid);
-      draw();onChange();
-      return;
+      if(vid.size>50*1024*1024){toast("O vídeo precisa ter no máximo 50 MB.");return}
     }
     var imgFiles=files.filter(function(f){return f.type&&f.type.indexOf("image/")===0});
     if(!imgFiles.length){toast("Escolha uma foto ou um vídeo.");return}
